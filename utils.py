@@ -66,7 +66,7 @@ def plot_repeated_simulations(pi_estimates, ci_lower, ci_upper, R):
     plt.show()
 
 
-def plot_inverse_transform(X, n):
+def plot_inverse_transform(X, n, numerical_integral):
     import matplotlib.pyplot as plt
     fig, axes = plt.subplots(1, 2, figsize=(13, 5))
 
@@ -78,6 +78,13 @@ def plot_inverse_transform(X, n):
     axes[0].set_title(f'Histogram vs Theoretical PDF  (n={n})')
     axes[0].set_xlabel('$x$'); axes[0].set_ylabel('Density')
     axes[0].legend(fontsize=9)
+
+    axes[0].annotate(
+        f'$\int \hat{{f}}(x)\,dx = {numerical_integral:.6f}$',
+        xy=(0.05, 0.90), xycoords='axes fraction',
+        fontsize=9,
+        bbox=dict(boxstyle='round,pad=0.3', facecolor='lightyellow', edgecolor='gray')
+    )
 
     # Plot 2: Empirical CDF vs theoretical CDF F(x) = x^2
     x_sorted = np.sort(X)

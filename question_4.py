@@ -27,7 +27,14 @@ def run_part_b(n=10000, seed=42):
     print(f"  KS statistic       : {ks_stat:.6f}")
     print(f"  KS p-value         : {ks_pvalue:.6f}")
 
-    plot_inverse_transform(X, n)
+    counts, bin_edges = np.histogram(X, bins=60, density=True)
+    bin_widths = np.diff(bin_edges)
+    numerical_integral = np.sum(counts * bin_widths)
+
+    print(f"  Numerical integral of histogram : {numerical_integral:.6f}")
+    print(f"  Theoretical integral            : 1.000000")
+
+    plot_inverse_transform(X, n, numerical_integral)
 
 if __name__ == "__main__":
     run_part_b(n=10000, seed=42)
