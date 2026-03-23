@@ -100,3 +100,43 @@ def plot_inverse_transform(X, n, numerical_integral):
     plt.tight_layout()
     plt.savefig('plots/q4b_inverse_transform.png', dpi=150, bbox_inches='tight')
     plt.show()
+
+def plot_envelope():
+    x     = np.linspace(-4, 4, 500)
+    sigma = 1.0
+    M     = np.sqrt(2 * np.pi) * sigma * np.exp(3/4)
+ 
+    p_x   = np.exp(-x**4 / 12)
+    Mg_x  = M * (1 / (np.sqrt(2 * np.pi) * sigma)) * np.exp(-x**2 / (2 * sigma**2))
+ 
+    fig, ax = plt.subplots(figsize=(8, 5))
+    ax.plot(x, p_x,  color='steelblue', linewidth=2,   label=r'$p(x) \propto \exp(-x^4/12)$')
+    ax.plot(x, Mg_x, color='tomato',    linewidth=2,
+            linestyle='--', label=r'$M \cdot g(x),\ M = \sqrt{2\pi}\,e^{3/4}$')
+    ax.fill_between(x, p_x, Mg_x, alpha=0.15, color='tomato', label='Gap $M g(x) - p(x)$')
+    ax.set_title(r'Envelope condition: $p(x) \leq M\cdot g(x)$ for all $x$')
+    ax.set_xlabel('$x$'); ax.set_ylabel('Density (unnormalised)')
+    ax.legend(fontsize=9)
+ 
+    plt.tight_layout()
+    plt.savefig('plots/q5_envelope.png', dpi=150, bbox_inches='tight')
+    plt.show()
+ 
+ 
+def plot_samples_q5(samples, n_samples):
+    x      = np.linspace(-4, 4, 500)
+    p_x    = np.exp(-x**4 / 12)
+    norm_c = np.trapz(p_x, x)
+ 
+    fig, ax = plt.subplots(figsize=(8, 5))
+    ax.hist(samples, bins=60, density=True, color='steelblue',
+            edgecolor='white', linewidth=0.4, label='Generated samples')
+    ax.plot(x, p_x / norm_c, color='tomato', linewidth=2,
+            label=r'True $p(x)$ (normalised)')
+    ax.set_title(f'Acceptance-Rejection Samples vs Target Density  (n={n_samples})')
+    ax.set_xlabel('$x$'); ax.set_ylabel('Density')
+    ax.legend(fontsize=9)
+ 
+    plt.tight_layout()
+    plt.savefig('plots/q5_samples.png', dpi=150, bbox_inches='tight')
+    plt.show()
