@@ -64,3 +64,32 @@ def plot_repeated_simulations(pi_estimates, ci_lower, ci_upper, R):
     plt.tight_layout()
     plt.savefig('plots/q2b_repeated.png', dpi=150, bbox_inches='tight')
     plt.show()
+
+
+def plot_inverse_transform(X, n):
+    import matplotlib.pyplot as plt
+    fig, axes = plt.subplots(1, 2, figsize=(13, 5))
+
+    # Plot 1: Histogram vs theoretical PDF f(x) = 2x
+    x_vals = np.linspace(0, 1, 300)
+    axes[0].hist(X, bins=60, density=True, color='steelblue',
+                 edgecolor='white', linewidth=0.4, label='Generated samples')
+    axes[0].plot(x_vals, 2 * x_vals, 'r-', linewidth=2, label='$f(x) = 2x$')
+    axes[0].set_title(f'Histogram vs Theoretical PDF  (n={n})')
+    axes[0].set_xlabel('$x$'); axes[0].set_ylabel('Density')
+    axes[0].legend(fontsize=9)
+
+    # Plot 2: Empirical CDF vs theoretical CDF F(x) = x^2
+    x_sorted = np.sort(X)
+    ecdf     = np.arange(1, n + 1) / n
+    axes[1].plot(x_sorted, ecdf, color='steelblue',
+                 linewidth=1.2, label='Empirical CDF')
+    axes[1].plot(x_vals, x_vals**2, 'r-', linewidth=2,
+                 label='$F(x) = x^2$')
+    axes[1].set_title('Empirical CDF vs Theoretical CDF')
+    axes[1].set_xlabel('$x$'); axes[1].set_ylabel('$F(x)$')
+    axes[1].legend(fontsize=9)
+
+    plt.tight_layout()
+    plt.savefig('plots/q4b_inverse_transform.png', dpi=150, bbox_inches='tight')
+    plt.show()
