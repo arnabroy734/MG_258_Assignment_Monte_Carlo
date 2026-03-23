@@ -1,0 +1,66 @@
+import numpy as np
+import matplotlib.pyplot as plt
+import os
+
+os.makedirs("plots", exist_ok=True)
+
+
+def plot_single_simulation(X1, X2, inside, pi_est, ci_pi):
+    fig, axes = plt.subplots(1, 2, figsize=(13, 5))
+
+    axes[0].scatter(X1[inside],  X2[inside],  s=3, color='steelblue', label='Inside')
+    axes[0].scatter(X1[~inside], X2[~inside], s=3, color='tomato',    label='Outside')
+    theta = np.linspace(0, np.pi / 2, 300)
+    axes[0].plot(np.cos(theta), np.sin(theta), 'k-', linewidth=1.5, label='Quarter circle')
+    axes[0].set_xlim(0, 1); axes[0].set_ylim(0, 1)
+    axes[0].set_aspect('equal')
+    axes[0].set_title(f'Monte Carlo Sampling  (n={len(X1)})')
+    axes[0].set_xlabel('$X_1$'); axes[0].set_ylabel('$X_2$')
+    axes[0].legend(markerscale=3, fontsize=9)
+
+    axes[1].axvline(np.pi,   color='black',     linewidth=1.5, linestyle='--', label=r'True $\pi$')
+    axes[1].axvline(pi_est,  color='steelblue', linewidth=1.5, linestyle='-',  label=r'$\hat{\pi}$')
+    axes[1].axvspan(ci_pi[0], ci_pi[1], alpha=0.3, color='steelblue', label='95% CI for $\\pi$')
+    axes[1].set_xlim(ci_pi[0] - 0.1, ci_pi[1] + 0.1)
+    axes[1].set_yticks([])
+    axes[1].set_title('95% Confidence Interval for $\\pi$')
+    axes[1].set_xlabel('Value')
+    axes[1].legend(fontsize=9)
+
+    plt.tight_layout()
+    plt.savefig('plots/q2a_simulation.png', dpi=150, bbox_inches='tight')
+    plt.show()
+
+
+def plot_repeated_simulations(pi_estimates, ci_lower, ci_upper, R):
+    contains_pi = (ci_lower <= np.pi) & (ci_upper >= np.pi)
+    display_n   = 100
+
+    fig, axes = plt.subplots(1, 2, figsize=(14, 5))
+
+    idx     = np.arange(display_n)
+    covered = contains_pi[:display_n]
+    axes[0].hlines(idx[covered],  ci_lower[:display_n][covered],
+                   ci_upper[:display_n][covered],
+                   colors='steelblue', linewidth=0.9, label='Contains $\\pi$')
+    axes[0].hlines(idx[~covered], ci_lower[:display_n][~covered],
+                   ci_upper[:display_n][~covered],
+                   colors='tomato', linewidth=0.9, label='Misses $\\pi$')
+    axes[0].axvline(np.pi, color='black', linewidth=1.2, linestyle='--', label='True $\\pi$')
+    axes[0].set_title(f'First {display_n} of {R} Confidence Intervals')
+    axes[0].set_xlabel('Value'); axes[0].set_ylabel('Simulation index')
+    axes[0].legend(fontsize=9)
+
+    axes[1].hist(pi_estimates, bins=40, color='steelblue',
+                 edgecolor='white', linewidth=0.4, density=True)
+    axes[1].axvline(np.pi, color='black', linewidth=1.5,
+                    linestyle='--', label='True $\\pi$')
+    axes[1].axvline(np.mean(pi_estimates), color='tomato', linewidth=1.5,
+                    linestyle='-', label=r'Mean $\hat{\pi}$')
+    axes[1].set_title(r'Distribution of $\hat{\pi}$ over 1000 Simulations')
+    axes[1].set_xlabel(r'$\hat{\pi}$'); axes[1].set_ylabel('Density')
+    axes[1].legend(fontsize=9)
+
+    plt.tight_layout()
+    plt.savefig('plots/q2b_repeated.png', dpi=150, bbox_inches='tight')
+    plt.show()
