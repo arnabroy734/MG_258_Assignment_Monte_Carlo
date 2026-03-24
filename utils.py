@@ -140,3 +140,81 @@ def plot_samples_q5(samples, n_samples):
     plt.tight_layout()
     plt.savefig('plots/q5_samples.png', dpi=150, bbox_inches='tight')
     plt.show()
+
+def plot_truncated_exponential(X, mu, a, b, n):
+    x_vals  = np.linspace(a, b, 500)
+    
+    # Truncated exponential PDF: f(x) = (1/mu)e^{-x/mu} / (e^{-a/mu} - e^{-b/mu})
+    pdf     = (1/mu) * np.exp(-x_vals/mu) / (np.exp(-a/mu) - np.exp(-b/mu))
+
+    fig, ax = plt.subplots(figsize=(8, 5))
+    ax.hist(X, bins=60, density=True, color='steelblue',
+            edgecolor='white', linewidth=0.4, label='Generated samples')
+    ax.plot(x_vals, pdf, color='tomato', linewidth=2,
+            label=r'True truncated PDF')
+    ax.axvline(a, color='gray', linewidth=1.2, linestyle='--', label=f'$a={a}$')
+    ax.axvline(b, color='gray', linewidth=1.2, linestyle=':',  label=f'$b={b}$')
+    ax.set_title(f'Truncated Exponential$(\\mu={mu})$ on $[{a}, {b}]$  (n={n})')
+    ax.set_xlabel('$x$'); ax.set_ylabel('Density')
+    ax.legend(fontsize=9)
+
+    plt.tight_layout()
+    plt.savefig('plots/q6_truncated_exp.png', dpi=150, bbox_inches='tight')
+    plt.show()
+
+def _plot_beta(ax, beta_hat, n, R):
+    ax.hist(beta_hat, bins=60, density=True, color='steelblue',
+            edgecolor='white', linewidth=0.4)
+    ax.axvline(1.0,               color='black', linewidth=1.5,
+               linestyle='--', label=r'True $\beta=1$')
+    ax.axvline(np.mean(beta_hat), color='tomato', linewidth=1.5,
+               linestyle='-',  label=r'Mean $\hat{\beta}$')
+    # ax.set_xlim(0.25, 1.25)  
+    ax.set_title(f'Distribution of $\\hat{{\\beta}}$  (n={n}, R={R})')
+    ax.set_xlabel(r'$\hat{\beta}$'); ax.set_ylabel('Density')
+    ax.legend(fontsize=9)
+ 
+ 
+def _plot_mu(ax, mu_beta, mu_1, n, R):
+    bins = 60
+    ax.hist(mu_beta, bins=bins, density=True, color='steelblue',
+            edgecolor='white', linewidth=0.4, alpha=0.7, label=r'$\hat{\mu}_{\hat{\beta}}$')
+    ax.hist(mu_1,    bins=bins, density=True, color='tomato',
+            edgecolor='white', linewidth=0.4, alpha=0.7, label=r'$\hat{\mu}_1$')
+    # ax.set_xlim(2.0, 3.0)   
+    ax.axvline(2.5, color='black', linewidth=1.5, linestyle='--', label=r'True $\mu=2.5$')
+    ax.set_title(f'$\\hat{{\\mu}}_{{\\hat{{\\beta}}}}$ vs $\\hat{{\\mu}}_1$  (n={n}, R={R})')
+    ax.set_xlabel('Estimate'); ax.set_ylabel('Density')
+    ax.legend(fontsize=9)
+ 
+ 
+def plot_beta_hist(beta_hat, n, R):
+    fig, ax = plt.subplots(figsize=(8, 5))
+    _plot_beta(ax, beta_hat, n, R)
+    plt.tight_layout()
+    plt.savefig('plots/q8b_beta_n1000.png', dpi=150, bbox_inches='tight')
+    plt.show()
+ 
+ 
+def plot_mu_hist(mu_beta, mu_1, n, R):
+    fig, ax = plt.subplots(figsize=(8, 5))
+    _plot_mu(ax, mu_beta, mu_1, n, R)
+    plt.tight_layout()
+    plt.savefig('plots/q8c_mu_n1000.png', dpi=150, bbox_inches='tight')
+    plt.show()
+ 
+ 
+def plot_beta_hist_small(beta_hat, n, R):
+    fig, ax = plt.subplots(figsize=(8, 5))
+    _plot_beta(ax, beta_hat, n, R)
+    plt.tight_layout()
+    plt.savefig('plots/q8d_beta_n50.png', dpi=150, bbox_inches='tight')
+    plt.show()
+ 
+ 
+def plot_mu_hist_small(mu_beta, mu_1, n, R):
+    fig, ax = plt.subplots(figsize=(8, 5))
+    _plot_mu(ax, mu_beta, mu_1, n, R)
+    plt.tight_layout()
+    plt.savefig('plots/q8d_mu_n50.png', dpi=150, bbox_inches='tight')
+    plt.show()
